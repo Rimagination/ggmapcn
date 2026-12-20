@@ -2,6 +2,8 @@
 
 ## ggmapcn 0.3.1
 
+CRAN release: 2026-11-02
+
 ### IMPROVEMENTS
 
 - Update the bundled provincial dataset to the latest local Tianditu
