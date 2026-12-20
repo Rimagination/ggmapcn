@@ -1,7 +1,11 @@
 
 <!-- README.md is generated from README.Rmd. Please edit this file -->
 
-# ggmapcn <img src="man/figures/logo.png" align="right" height="120" />
+# ggmapcn <img src="man/figures/logo.png" alt="ggmapcn" align="right" height="120" />
+
+**用 R 和 ggplot2 绘制中国地图与世界地图。** 从下面的基础示例开始，用 `geom_mapcn()` 画底图，再用 `geom_boundary_cn()` 叠加边界。绘制地形、植被或更换投影前，先运行 `check_geodata()` 检查图层。首次使用可能需要联网下载数据。
+
+[中文读者从基础地图开始 / First map of China](#1-basic-map-of-china) · [Package guide](https://rimagination.github.io/ggmapcn/)
 
 `ggmapcn` is a `ggplot2` extension package for visualizing maps of China
 and the world with customizable projections and cartographic styling.
