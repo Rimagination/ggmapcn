@@ -1,37 +1,20 @@
 # ggmapcn
 
-**用 R 和 ggplot2 绘制中国地图与世界地图。** 从下面的基础示例开始，用
-[`geom_mapcn()`](https://rimagination.github.io/ggmapcn/reference/geom_mapcn.md)
-画底图，再用
-[`geom_boundary_cn()`](https://rimagination.github.io/ggmapcn/reference/geom_boundary_cn.md)
-叠加边界。绘制地形、植被或更换投影前，先运行
-[`check_geodata()`](https://rimagination.github.io/ggmapcn/reference/check_geodata.md)
-检查图层。首次使用可能需要联网下载数据。
+[简体中文](https://rimagination.github.io/ggmapcn/README.zh-CN.md) ·
+**English**
 
-[中文读者从基础地图开始 / First map of China](#id_1-basic-map-of-china)
-· [Package guide](https://rimagination.github.io/ggmapcn/)
+**Draw maps of China and the world in R with ggplot2.** Start with a
+provincial map. Change its projection, add a coastline or draw a buffer
+using the same layer syntax.
 
-`ggmapcn` is a `ggplot2` extension package for visualizing maps of China
-and the world with customizable projections and cartographic styling.
+[First map](#id_1-basic-map-of-china) · [More examples](#usage-examples)
+· [Data sources](#data-sources) · [Package
+guide](https://rimagination.github.io/ggmapcn/)
 
-`ggmapcn` provides default boundary, world map, elevation, and
-vegetation datasets for direct use by its mapping functions. Some files
-are distributed in the installed package; larger files are hosted in the
-companion [ggmapcn-data
-repository](https://github.com/Rimagination/ggmapcn-data).
-[`check_geodata()`](https://rimagination.github.io/ggmapcn/reference/check_geodata.md)
-reuses local copies and automatically retrieves missing default files
-when needed.
-
-If a required file cannot be retrieved,
-[`check_geodata()`](https://rimagination.github.io/ggmapcn/reference/check_geodata.md)
-returns `NA` for that file. Mapping functions require the corresponding
-data to be available and may report an error if it is missing. To work
-offline, obtain the files in advance and place them in a location
-searched by
-[`check_geodata()`](https://rimagination.github.io/ggmapcn/reference/check_geodata.md).
-
-------------------------------------------------------------------------
+The provincial dataset ships with the package. Larger layers, including
+the world map and elevation rasters, may require a download. Check the
+[data repository](https://github.com/Rimagination/ggmapcn-data) before
+working offline.
 
 ## Installation
 
@@ -50,9 +33,104 @@ The development version is also available from GitHub:
 devtools::install_github("Rimagination/ggmapcn", force = TRUE)
 ```
 
-------------------------------------------------------------------------
+## 1. Basic Map of China
 
-# Data Management with `check_geodata()`
+``` r
+
+library(ggplot2)
+library(ggmapcn)
+
+ggplot() +
+  geom_mapcn() +
+  geom_boundary_cn() +
+  theme_minimal()
+```
+
+![Figure](reference/figures/README-example-cn-basic-1.png)
+
+You should see provincial boundaries over the base map. Keep both
+packages loaded for the next examples.
+
+## Usage Examples
+
+### 2. Custom Projection (Albers)
+
+``` r
+
+ggplot() +
+  geom_mapcn(
+    crs = "+proj=aea +lat_1=25 +lat_2=47 +lat_0=0 +lon_0=105 +datum=WGS84",
+    fill = "white",
+    color = "black",
+    size = 0.7
+  ) +
+  geom_boundary_cn() +
+  theme_bw()
+```
+
+![Figure](reference/figures/README-example-cn-albers-1.png)
+
+Compare the outline with the first map. The projection is set in
+[`geom_mapcn()`](https://rimagination.github.io/ggmapcn/reference/geom_mapcn.md).
+
+### 3. Adding Mainland Borders and Coastlines
+
+``` r
+
+ggplot() +
+  geom_mapcn(fill = NA) +
+  geom_boundary_cn(
+    mainland_color = "black",
+    mainland_size = 0.5,
+    coastline_color = "skyblue",
+    coastline_size = 0.5
+  ) +
+  theme_bw()
+```
+
+![Figure](reference/figures/README-example-cn-boundaries-1.png)
+
+Look for the blue coastline and the black land boundary.
+
+### 4. Buffer Zones
+
+``` r
+
+ggplot() +
+  geom_buffer_cn(mainland_dist = 40000) +
+  geom_buffer_cn(mainland_dist = 20000, fill = "#BBB3D8") +
+  geom_mapcn(fill = "white") +
+  geom_boundary_cn() +
+  theme_bw()
+#> Warning: attribute variables are assumed to be spatially constant throughout
+#> all geometries
+#> Warning: attribute variables are assumed to be spatially constant throughout
+#> all geometries
+```
+
+![Figure](reference/figures/README-example-cn-buffer-1.png)
+
+The wider buffer is drawn first so the narrower band stays visible.
+
+### 5. World Map (WGS84)
+
+Run
+[`check_geodata()`](https://rimagination.github.io/ggmapcn/reference/check_geodata.md)
+if required world layers are missing.
+
+``` r
+
+ggplot() +
+  geom_world(show_ocean = FALSE) +
+  theme_bw()
+```
+
+![Figure](reference/figures/README-example-world-1.png)
+
+Check the country and coastline layers. Missing data may require network
+access.
+
+## Data Management with `check_geodata()`
 
 The package’s default datasets include `China_sheng.rda`,
 `world_countries.rda`, and `gebco_2024_China.tif`. `China_sheng.rda` is
@@ -66,6 +144,7 @@ versions, `name` contained Chinese names and the English field was
 called `name_en`. Update filters and joins accordingly; city- and
 county-level fields may differ.
 
+After loading `ggmapcn`,
 [`check_geodata()`](https://rimagination.github.io/ggmapcn/reference/check_geodata.md)
 automatically:
 
@@ -105,101 +184,9 @@ If your network cannot access `cdn.jsdelivr.net` or
 `raw.githubusercontent.com`, you may manually download the files and
 place them in a directory passed to `local_dirs`.
 
-------------------------------------------------------------------------
+## Data Sources
 
-# Usage Examples
-
-## 1. Basic Map of China
-
-``` r
-
-library(ggplot2)
-library(ggmapcn)
-
-ggplot() +
-  geom_mapcn() +
-  geom_boundary_cn() +
-  theme_minimal()
-```
-
-![Figure](reference/figures/README-example-cn-basic-1.png)
-
-------------------------------------------------------------------------
-
-## 2. Custom Projection (Albers)
-
-``` r
-
-ggplot() +
-  geom_mapcn(
-    crs = "+proj=aea +lat_1=25 +lat_2=47 +lat_0=0 +lon_0=105 +datum=WGS84",
-    fill = "white",
-    color = "black",
-    size = 0.7
-  ) +
-  geom_boundary_cn() +
-  theme_bw()
-```
-
-![Figure](reference/figures/README-example-cn-albers-1.png)
-
-------------------------------------------------------------------------
-
-## 3. Adding Mainland Borders and Coastlines
-
-``` r
-
-ggplot() +
-  geom_mapcn(fill = NA) +
-  geom_boundary_cn(
-    mainland_color = "black",
-    mainland_size = 0.5,
-    coastline_color = "skyblue",
-    coastline_size = 0.5
-  ) +
-  theme_bw()
-```
-
-![Figure](reference/figures/README-example-cn-boundaries-1.png)
-
-------------------------------------------------------------------------
-
-## 4. Buffer Zones
-
-``` r
-
-ggplot() +
-  geom_buffer_cn(mainland_dist = 40000) +
-  geom_buffer_cn(mainland_dist = 20000, fill = "#BBB3D8") +
-  geom_mapcn(fill = "white") +
-  geom_boundary_cn() +
-  theme_bw()
-#> Warning: attribute variables are assumed to be spatially constant throughout
-#> all geometries
-#> Warning: attribute variables are assumed to be spatially constant throughout
-#> all geometries
-```
-
-![Figure](reference/figures/README-example-cn-buffer-1.png)
-
-------------------------------------------------------------------------
-
-## 5. World Map (WGS84)
-
-``` r
-
-ggplot() +
-  geom_world(show_ocean = FALSE) +
-  theme_bw()
-```
-
-![Figure](reference/figures/README-example-world-1.png)
-
-------------------------------------------------------------------------
-
-# Data Sources
-
-## China administrative boundaries
+### China administrative boundaries
 
 Provided by **Tianditu**  
 <https://cloudcenter.tianditu.gov.cn/administrativeDivision/>
@@ -212,7 +199,7 @@ vectors as sharing their source with the Tianditu map GS(2024)0650. Land
 borders, coastlines, and maritime boundaries are managed as separate
 layers.
 
-## World map data
+### World map data
 
 The accompanying manuscript identifies the world vectors as originating
 from the data used by Di et al. (2025), *Sustainable dynamics and
@@ -224,7 +211,7 @@ layers with projection and antimeridian support.
 These map identifiers refer to the source maps, rather than approval of
 the software or of maps generated with it.
 
-## Elevation and vegetation
+### Elevation and vegetation
 
 The default China elevation layer uses GEBCO_2024 (GEBCO Compilation
 Group, 2024). The vegetation layer is a 1 km raster representation of
@@ -234,16 +221,13 @@ Sciences, 2007). Its default colors follow Su et al. (2020), *An updated
 vegetation map of China (1:1000000)*, *Science Bulletin*, 65(13),
 1125–1136.
 
-------------------------------------------------------------------------
+## Learn More
 
-# Learn More
-
-See the Articles for tutorials on:
+Browse the [package articles](https://rimagination.github.io/ggmapcn/)
+for tutorials on:
 
 - global projections and antimeridian handling  
 - elevation and raster overlays  
 - vegetation and environmental data  
 - styling world and China maps  
 - regional vs. global map workflows
-
-------------------------------------------------------------------------

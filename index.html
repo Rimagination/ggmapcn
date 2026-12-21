@@ -62,12 +62,10 @@
 <img src="logo.png" class="logo" alt=""><h1 id="ggmapcn-">ggmapcn <a class="anchor" aria-label="anchor" href="#ggmapcn-"></a>
 </h1>
 </div>
-<p><strong>用 R 和 ggplot2 绘制中国地图与世界地图。</strong> 从下面的基础示例开始，用 <code><a href="reference/geom_mapcn.html">geom_mapcn()</a></code> 画底图，再用 <code><a href="reference/geom_boundary_cn.html">geom_boundary_cn()</a></code> 叠加边界。绘制地形、植被或更换投影前，先运行 <code><a href="reference/check_geodata.html">check_geodata()</a></code> 检查图层。首次使用可能需要联网下载数据。</p>
-<p><a href="#id_1-basic-map-of-china">中文读者从基础地图开始 / First map of China</a> · <a href="https://rimagination.github.io/ggmapcn/">Package guide</a></p>
-<p><code>ggmapcn</code> is a <code>ggplot2</code> extension package for visualizing maps of China and the world with customizable projections and cartographic styling.</p>
-<p><code>ggmapcn</code> provides default boundary, world map, elevation, and vegetation datasets for direct use by its mapping functions. Some files are distributed in the installed package; larger files are hosted in the companion <a href="https://github.com/Rimagination/ggmapcn-data" class="external-link">ggmapcn-data repository</a>. <code><a href="reference/check_geodata.html">check_geodata()</a></code> reuses local copies and automatically retrieves missing default files when needed.</p>
-<p>If a required file cannot be retrieved, <code><a href="reference/check_geodata.html">check_geodata()</a></code> returns <code>NA</code> for that file. Mapping functions require the corresponding data to be available and may report an error if it is missing. To work offline, obtain the files in advance and place them in a location searched by <code><a href="reference/check_geodata.html">check_geodata()</a></code>.</p>
-<hr>
+<p><a href="./README.zh-CN.html">简体中文</a> · <strong>English</strong></p>
+<p><strong>Draw maps of China and the world in R with ggplot2.</strong> Start with a provincial map. Change its projection, add a coastline or draw a buffer using the same layer syntax.</p>
+<p><a href="#id_1-basic-map-of-china">First map</a> · <a href="#usage-examples">More examples</a> · <a href="#data-sources">Data sources</a> · <a href="https://rimagination.github.io/ggmapcn/">Package guide</a></p>
+<p>The provincial dataset ships with the package. Larger layers, including the world map and elevation rasters, may require a download. Check the <a href="https://github.com/Rimagination/ggmapcn-data" class="external-link">data repository</a> before working offline.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -78,16 +76,92 @@
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"Rimagination/ggmapcn"</span>, force <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<hr>
+</div>
+<div class="section level2">
+<h2 id="id_1-basic-map-of-china">1. Basic Map of China<a class="anchor" aria-label="anchor" href="#id_1-basic-map-of-china"></a>
+</h2>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rimagination.github.io/ggmapcn/">ggmapcn</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="reference/geom_mapcn.html">geom_mapcn</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="reference/geom_boundary_cn.html">geom_boundary_cn</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-example-cn-basic-1.png" alt="Figure" width="100%"></p>
+<p>You should see provincial boundaries over the base map. Keep both packages loaded for the next examples.</p>
+</div>
+<div class="section level2">
+<h2 id="usage-examples">Usage Examples<a class="anchor" aria-label="anchor" href="#usage-examples"></a>
+</h2>
+<div class="section level3">
+<h3 id="id_2-custom-projection-albers">2. Custom Projection (Albers)<a class="anchor" aria-label="anchor" href="#id_2-custom-projection-albers"></a>
+</h3>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="reference/geom_mapcn.html">geom_mapcn</a></span><span class="op">(</span></span>
+<span>    crs <span class="op">=</span> <span class="st">"+proj=aea +lat_1=25 +lat_2=47 +lat_0=0 +lon_0=105 +datum=WGS84"</span>,</span>
+<span>    fill <span class="op">=</span> <span class="st">"white"</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">"black"</span>,</span>
+<span>    size <span class="op">=</span> <span class="fl">0.7</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="reference/geom_boundary_cn.html">geom_boundary_cn</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-example-cn-albers-1.png" alt="Figure" width="100%"></p>
+<p>Compare the outline with the first map. The projection is set in <code><a href="reference/geom_mapcn.html">geom_mapcn()</a></code>.</p>
+</div>
+<div class="section level3">
+<h3 id="id_3-adding-mainland-borders-and-coastlines">3. Adding Mainland Borders and Coastlines<a class="anchor" aria-label="anchor" href="#id_3-adding-mainland-borders-and-coastlines"></a>
+</h3>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="reference/geom_mapcn.html">geom_mapcn</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="reference/geom_boundary_cn.html">geom_boundary_cn</a></span><span class="op">(</span></span>
+<span>    mainland_color <span class="op">=</span> <span class="st">"black"</span>,</span>
+<span>    mainland_size <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>    coastline_color <span class="op">=</span> <span class="st">"skyblue"</span>,</span>
+<span>    coastline_size <span class="op">=</span> <span class="fl">0.5</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-example-cn-boundaries-1.png" alt="Figure" width="100%"></p>
+<p>Look for the blue coastline and the black land boundary.</p>
+</div>
+<div class="section level3">
+<h3 id="id_4-buffer-zones">4. Buffer Zones<a class="anchor" aria-label="anchor" href="#id_4-buffer-zones"></a>
+</h3>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="reference/geom_buffer_cn.html">geom_buffer_cn</a></span><span class="op">(</span>mainland_dist <span class="op">=</span> <span class="fl">40000</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="reference/geom_buffer_cn.html">geom_buffer_cn</a></span><span class="op">(</span>mainland_dist <span class="op">=</span> <span class="fl">20000</span>, fill <span class="op">=</span> <span class="st">"#BBB3D8"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="reference/geom_mapcn.html">geom_mapcn</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="reference/geom_boundary_cn.html">geom_boundary_cn</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: attribute variables are assumed to be spatially constant throughout</span></span>
+<span><span class="co">#&gt; all geometries</span></span>
+<span><span class="co">#&gt; Warning: attribute variables are assumed to be spatially constant throughout</span></span>
+<span><span class="co">#&gt; all geometries</span></span></code></pre></div>
+<p><img src="reference/figures/README-example-cn-buffer-1.png" alt="Figure" width="100%"></p>
+<p>The wider buffer is drawn first so the narrower band stays visible.</p>
+</div>
+<div class="section level3">
+<h3 id="id_5-world-map-wgs84">5. World Map (WGS84)<a class="anchor" aria-label="anchor" href="#id_5-world-map-wgs84"></a>
+</h3>
+<p>Run <code><a href="reference/check_geodata.html">check_geodata()</a></code> if required world layers are missing.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="reference/geom_world.html">geom_world</a></span><span class="op">(</span>show_ocean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-example-world-1.png" alt="Figure" width="100%"></p>
+<p>Check the country and coastline layers. Missing data may require network access.</p>
 </div>
 </div>
-<div class="section level1">
-<h1 id="data-management-with-check_geodata">Data Management with <code>check_geodata()</code>
+<div class="section level2">
+<h2 id="data-management-with-check_geodata">Data Management with <code>check_geodata()</code>
 <a class="anchor" aria-label="anchor" href="#data-management-with-check_geodata"></a>
-</h1>
+</h2>
 <p>The package’s default datasets include <code>China_sheng.rda</code>, <code>world_countries.rda</code>, and <code>gebco_2024_China.tif</code>. <code>China_sheng.rda</code> is distributed in the installed package. The larger world map and raster files are supplied through the companion data repository and retrieved as needed.</p>
 <p>The provincial dataset uses <code>name</code> for English names, <code>name_cn</code> for Chinese names, and <code>gb</code> for the source administrative codes. In older versions, <code>name</code> contained Chinese names and the English field was called <code>name_en</code>. Update filters and joins accordingly; city- and county-level fields may differ.</p>
-<p><code><a href="reference/check_geodata.html">check_geodata()</a></code> automatically:</p>
+<p>After loading <code>ggmapcn</code>, <code><a href="reference/check_geodata.html">check_geodata()</a></code> automatically:</p>
 <ul>
 <li>searches for existing files in:
 <ul>
@@ -104,122 +178,43 @@
 <li>returns <code>NA</code> instead of errors when mirrors cannot be reached</li>
 </ul>
 <p>To check and retrieve the provincial dataset:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_geodata.html">check_geodata</a></span><span class="op">(</span><span class="st">"China_sheng.rda"</span><span class="op">)</span></span></code></pre></div>
 <p>To retrieve explicitly the datasets used by <code><a href="reference/geom_world.html">geom_world()</a></code>:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/check_geodata.html">check_geodata</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  <span class="st">"world_countries.rda"</span>,</span>
 <span>  <span class="st">"world_coastlines.rda"</span>,</span>
 <span>  <span class="st">"world_boundaries.rda"</span></span>
 <span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>If your network cannot access <code>cdn.jsdelivr.net</code> or <code>raw.githubusercontent.com</code>, you may manually download the files and place them in a directory passed to <code>local_dirs</code>.</p>
-<hr>
-</div>
-<div class="section level1">
-<h1 id="usage-examples">Usage Examples<a class="anchor" aria-label="anchor" href="#usage-examples"></a>
-</h1>
-<div class="section level2">
-<h2 id="id_1-basic-map-of-china">1. Basic Map of China<a class="anchor" aria-label="anchor" href="#id_1-basic-map-of-china"></a>
-</h2>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rimagination.github.io/ggmapcn/">ggmapcn</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="reference/geom_mapcn.html">geom_mapcn</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="reference/geom_boundary_cn.html">geom_boundary_cn</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-example-cn-basic-1.png" alt="Figure" width="100%"></p>
-<hr>
 </div>
 <div class="section level2">
-<h2 id="id_2-custom-projection-albers">2. Custom Projection (Albers)<a class="anchor" aria-label="anchor" href="#id_2-custom-projection-albers"></a>
+<h2 id="data-sources">Data Sources<a class="anchor" aria-label="anchor" href="#data-sources"></a>
 </h2>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="reference/geom_mapcn.html">geom_mapcn</a></span><span class="op">(</span></span>
-<span>    crs <span class="op">=</span> <span class="st">"+proj=aea +lat_1=25 +lat_2=47 +lat_0=0 +lon_0=105 +datum=WGS84"</span>,</span>
-<span>    fill <span class="op">=</span> <span class="st">"white"</span>,</span>
-<span>    color <span class="op">=</span> <span class="st">"black"</span>,</span>
-<span>    size <span class="op">=</span> <span class="fl">0.7</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="reference/geom_boundary_cn.html">geom_boundary_cn</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-example-cn-albers-1.png" alt="Figure" width="100%"></p>
-<hr>
-</div>
-<div class="section level2">
-<h2 id="id_3-adding-mainland-borders-and-coastlines">3. Adding Mainland Borders and Coastlines<a class="anchor" aria-label="anchor" href="#id_3-adding-mainland-borders-and-coastlines"></a>
-</h2>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="reference/geom_mapcn.html">geom_mapcn</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="reference/geom_boundary_cn.html">geom_boundary_cn</a></span><span class="op">(</span></span>
-<span>    mainland_color <span class="op">=</span> <span class="st">"black"</span>,</span>
-<span>    mainland_size <span class="op">=</span> <span class="fl">0.5</span>,</span>
-<span>    coastline_color <span class="op">=</span> <span class="st">"skyblue"</span>,</span>
-<span>    coastline_size <span class="op">=</span> <span class="fl">0.5</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-example-cn-boundaries-1.png" alt="Figure" width="100%"></p>
-<hr>
-</div>
-<div class="section level2">
-<h2 id="id_4-buffer-zones">4. Buffer Zones<a class="anchor" aria-label="anchor" href="#id_4-buffer-zones"></a>
-</h2>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="reference/geom_buffer_cn.html">geom_buffer_cn</a></span><span class="op">(</span>mainland_dist <span class="op">=</span> <span class="fl">40000</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="reference/geom_buffer_cn.html">geom_buffer_cn</a></span><span class="op">(</span>mainland_dist <span class="op">=</span> <span class="fl">20000</span>, fill <span class="op">=</span> <span class="st">"#BBB3D8"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="reference/geom_mapcn.html">geom_mapcn</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="reference/geom_boundary_cn.html">geom_boundary_cn</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: attribute variables are assumed to be spatially constant throughout</span></span>
-<span><span class="co">#&gt; all geometries</span></span>
-<span><span class="co">#&gt; Warning: attribute variables are assumed to be spatially constant throughout</span></span>
-<span><span class="co">#&gt; all geometries</span></span></code></pre></div>
-<p><img src="reference/figures/README-example-cn-buffer-1.png" alt="Figure" width="100%"></p>
-<hr>
-</div>
-<div class="section level2">
-<h2 id="id_5-world-map-wgs84">5. World Map (WGS84)<a class="anchor" aria-label="anchor" href="#id_5-world-map-wgs84"></a>
-</h2>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="reference/geom_world.html">geom_world</a></span><span class="op">(</span>show_ocean <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-example-world-1.png" alt="Figure" width="100%"></p>
-<hr>
-</div>
-</div>
-<div class="section level1">
-<h1 id="data-sources">Data Sources<a class="anchor" aria-label="anchor" href="#data-sources"></a>
-</h1>
-<div class="section level2">
-<h2 id="china-administrative-boundaries">China administrative boundaries<a class="anchor" aria-label="anchor" href="#china-administrative-boundaries"></a>
-</h2>
+<div class="section level3">
+<h3 id="china-administrative-boundaries">China administrative boundaries<a class="anchor" aria-label="anchor" href="#china-administrative-boundaries"></a>
+</h3>
 <p>Provided by <strong>Tianditu</strong><br><a href="https://cloudcenter.tianditu.gov.cn/administrativeDivision/" class="external-link uri">https://cloudcenter.tianditu.gov.cn/administrativeDivision/</a></p>
 <p>Province-, prefecture-, and county-level boundaries are prepared for use in <code>ggplot2</code>.</p>
 <p>The accompanying manuscript identifies these administrative division vectors as sharing their source with the Tianditu map GS(2024)0650. Land borders, coastlines, and maritime boundaries are managed as separate layers.</p>
 </div>
-<div class="section level2">
-<h2 id="world-map-data">World map data<a class="anchor" aria-label="anchor" href="#world-map-data"></a>
-</h2>
+<div class="section level3">
+<h3 id="world-map-data">World map data<a class="anchor" aria-label="anchor" href="#world-map-data"></a>
+</h3>
 <p>The accompanying manuscript identifies the world vectors as originating from the data used by Di et al. (2025), <em>Sustainable dynamics and driving factors of the global virtual water trade in crops</em>, <em>Arid Zone Research</em>, 42(6), 993–1003, and sharing their source with world map GS(2025)0904. The package provides country, coastline, and boundary layers with projection and antimeridian support.</p>
 <p>These map identifiers refer to the source maps, rather than approval of the software or of maps generated with it.</p>
 </div>
-<div class="section level2">
-<h2 id="elevation-and-vegetation">Elevation and vegetation<a class="anchor" aria-label="anchor" href="#elevation-and-vegetation"></a>
-</h2>
+<div class="section level3">
+<h3 id="elevation-and-vegetation">Elevation and vegetation<a class="anchor" aria-label="anchor" href="#elevation-and-vegetation"></a>
+</h3>
 <p>The default China elevation layer uses GEBCO_2024 (GEBCO Compilation Group, 2024). The vegetation layer is a 1 km raster representation of <em>Vegetation Map of the People’s Republic of China 1:1000000</em> (The Editorial Committee of Vegetation Map of China, Chinese Academy of Sciences, 2007). Its default colors follow Su et al. (2020), <em>An updated vegetation map of China (1:1000000)</em>, <em>Science Bulletin</em>, 65(13), 1125–1136.</p>
-<hr>
 </div>
 </div>
-<div class="section level1">
-<h1 id="learn-more">Learn More<a class="anchor" aria-label="anchor" href="#learn-more"></a>
-</h1>
-<p>See the Articles for tutorials on:</p>
+<div class="section level2">
+<h2 id="learn-more">Learn More<a class="anchor" aria-label="anchor" href="#learn-more"></a>
+</h2>
+<p>Browse the <a href="https://rimagination.github.io/ggmapcn/">package articles</a> for tutorials on:</p>
 <ul>
 <li>global projections and antimeridian handling<br>
 </li>
@@ -231,9 +226,8 @@
 </li>
 <li>regional vs. global map workflows</li>
 </ul>
-<hr>
 </div>
-
+</div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
