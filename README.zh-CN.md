@@ -185,3 +185,16 @@ Group，2024）。植被数据为《中国植被图
 ## 延伸阅读
 
 [绘图教程](https://rimagination.github.io/ggmapcn/)介绍投影与跨日界线处理、地形栅格叠加、植被图层、地图配色，以及区域地图和全球地图的不同处理方法。
+
+## 作者名片
+
+[![川柏同学的名片，含 GitHub 账号 Rimagination
+和微信二维码。点击查看原图。](https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp)](https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp)
+
+## Star History
+
+[![GitHub Star 变化曲线 ·
+Rimagination/ggmapcn](https://api.star-history.com/svg?repos=Rimagination%2Fggmapcn&type=date&legend=top-left&theme=light)](https://www.star-history.com/?repos=Rimagination%2Fggmapcn&type=date&legend=top-left)
+
+[查看交互版 Star
+History](https://www.star-history.com/?repos=Rimagination%2Fggmapcn&type=date&legend=top-left)

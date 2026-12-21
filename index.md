@@ -231,3 +231,17 @@ for tutorials on:
 - vegetation and environmental data  
 - styling world and China maps  
 - regional vs. global map workflows
+
+## About the author
+
+[![Contact card for 川柏同学 with GitHub handle Rimagination and a
+WeChat QR code. Open the full-size
+image.](https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp)](https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp)
+
+## Star History
+
+[![GitHub star history for
+Rimagination/ggmapcn](https://api.star-history.com/svg?repos=Rimagination%2Fggmapcn&type=date&legend=top-left&theme=light)](https://www.star-history.com/?repos=Rimagination%2Fggmapcn&type=date&legend=top-left)
+
+[Open the interactive Star History
+chart](https://www.star-history.com/?repos=Rimagination%2Fggmapcn&type=date&legend=top-left)
