@@ -1,6 +1,10 @@
 <!-- README.md is generated from README.Rmd. Please edit README.Rmd -->
 
-# ggmapcn <img src="man/figures/logo.png" alt="ggmapcn" align="right" height="120" />
+<p align="center">
+  <img src="man/figures/logo.png" alt="ggmapcn" width="112">
+</p>
+
+# ggmapcn
 
 [简体中文](./README.zh-CN.md) · **English**
 
