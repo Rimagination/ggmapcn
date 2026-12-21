@@ -4,6 +4,8 @@
   <img src="man/figures/logo.png" alt="ggmapcn" width="112">
 </p>
 
+<div align="center">
+
 # ggmapcn
 
 [简体中文](./README.zh-CN.md) · **English**
@@ -11,6 +13,8 @@
 **Draw maps of China and the world in R with ggplot2.** Start with a provincial map. Change its projection, add a coastline or draw a buffer using the same layer syntax.
 
 [First map](#1-basic-map-of-china) · [More examples](#usage-examples) · [Data sources](#data-sources) · [Package guide](https://rimagination.github.io/ggmapcn/)
+
+</div>
 
 The provincial dataset ships with the package. Larger layers, including the world map and elevation rasters, may require a download. Check the [data repository](https://github.com/Rimagination/ggmapcn-data) before working offline.
 

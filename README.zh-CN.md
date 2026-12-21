@@ -2,6 +2,8 @@
   <img src="man/figures/logo.png" alt="ggmapcn" width="112">
 </p>
 
+<div align="center">
+
 # ggmapcn
 
 **简体中文** · [English](./README.md)
@@ -9,6 +11,8 @@
 **用 R 和 ggplot2 绘制中国地图与世界地图。** 从省级底图开始，沿用同一套图层语法更换投影、叠加海岸线或绘制缓冲区。
 
 [画第一张地图](#画第一张地图) · [绘图案例](#绘图案例) · [数据来源](#数据来源) · [绘图指南](https://rimagination.github.io/ggmapcn/)
+
+</div>
 
 省级底图随包提供。世界地图、地形等较大文件可能需要联网下载。离线使用前请核对[配套数据仓库](https://github.com/Rimagination/ggmapcn-data)。
 
