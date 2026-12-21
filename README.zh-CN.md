@@ -1,5 +1,7 @@
 # ggmapcn
 
+![ggmapcn](reference/figures/logo.png)
+
 **简体中文** ·
 [English](https://rimagination.github.io/ggmapcn/README.md)
 
